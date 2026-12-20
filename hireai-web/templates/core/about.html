@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}HireAI - About{% endblock %}
+
+{% block content %}
+<main class="max-w-2xl mx-auto py-12">
+
+    <div class="bg-white rounded-2xl p-8 shadow-lg max-mb-8">
+        <h2 class="text-2xl font-bold [var(--text)] mb-6">About HireAI</h2>
+
+        <p class="text-[var(--muted)] leading-relaxed mb-4">
+            HireAI is an AI-powered recruitment tool designed to help job seekers create tailored applications that pass Applicant Tracking Systems (ATS) and catch recruiters' attention.
+        </p>
+
+        <p class="text-[var(--muted)] leading-relaxed mb-4">
+            Using a sophisticated LangGraph-based pipeline, our system extracts structured data from job descriptions, matches your skills against requirements, and generates professional documents including:
+        </p>
+
+        <ul class="list-disc list-inside space-y-2 text-[var(--muted)]">
+            <li>Personalized cover letters in three tones (Formal, Confident, Conversational)</li>
+            <li>ATS-optimized resumes</li>
+            <li>Cold outreach emails and LinkedIn DM templates</li>
+            <li>Skill gap analysis with course recommendations</li>
+            <li>Mock interview simulator with scoring</li>
+            <li>Follow-up email sequences</li>
+        </ul>
+
+        <div class="mt-8 p-6 rounded-2xl bg-primary/5 border-primary/20">
+            <p class="font-medium [var(--text)]">Time Saved</p>
+            <p class="text-2xl font-bold text-primary mt-1">Hours → Minutes</p>
+            <p class="text-[var(--muted)] text-sm">What used to take 3+ hours now takes under 60 seconds.</p>
+        </div>
+    </div>
+
+    <!-- Features summary -->
+    <section class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+            <h3 class="text-xl font-medium [var(--text)] mb-3">Key Features</h3>
+            <ul class="space-y-1 text-[var(--muted)]">
+                <li>✓ Dual PDF parsing (JDs + Resumes)</li>
+                <li>✓ Real-time progress tracking</li>
+                <li>✓ 3 cover letter tones</li>
+                <li>✓ Interview simulator</li>
+                <li>✓ Document download (PDF/DOCX/TXT)</li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="text-xl font-medium [var(--text)] mb-3">Supported Inputs</h3>
+            <ul class="space-y-1 text-[var(--muted)]">
+                <li>✓ Job description text</li>
+                <li>✓ Job description URLs</li>
+                <li>✓ Job description PDFs</li>
+                <li>✓ Resume PDFs</li>
+            </ul>
+        </div>
+    </section>
+</main>
+{% endblock %}

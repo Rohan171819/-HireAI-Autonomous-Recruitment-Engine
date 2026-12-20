@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}HireAI{% endblock %}</title>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@1.9.5"></script>
+
+    <!-- DaisyUI (optional, for nice components) -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" />
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/min/all.min.css">
+
+    <!-- Dark mode meta -->
+    <meta name="theme-color" content="#14b8a6">
+    <meta name="color-scheme" content="light dark">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary: #14b8a6;
+            --primary-dark: #0f9a90;
+            --bg: #f8f9fa;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+
+        .dark {
+            --primary: #14b8a6;
+            --primary-dark: #0f9a90;
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f1f5f9;
+            --muted: #64748b;
+        }
+
+        .progress-ring {
+            transition: stroke-dashoffset 0.3s ease;
+        }
+
+        .skeleton {
+            background: linear-gradient(90deg, #e2e8f0 25%, #cbd5e1 50%, #e2e8f0 75%);
+            background-size: 200% 100%;
+            animation: shine 1.5s infinite;
+        }
+
+        @keyframes shine {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .card {
+            background-color: var(--card);
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-link {
+            position: relative;
+        }
+
+        .navbar-link::after {
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+            content: '';
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .navbar-link:hover::after {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-bg text-text min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-border bg-card shadow-sm">
+        <div class="navbar-start">
+            <a href="{% url 'core_home' %}" class="navbar-item">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-brain text-primary text-2xl"></i>
+                    <span class="text-xl font-bold">HireAI</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="navbar-end hidden md:block">
+            <a href="{% url 'applications:dashboard' %}" class="navbar-item mr-4">
+                <i class="fa-solid fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="{% url 'accounts:logout' %}" class="navbar-item mr-4">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+    </nav>
+
+    <!-- Flash messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="fixed top-4 right-4 p-4 rounded-lg max-w-xs {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}bg-red-100 text-red-800{% else %}bg-green-100 text-green-800{% endif %} fade-in">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+    <!-- Footer -->
+    <footer class="footer bg-muted/10 py-6 text-sm text-muted">
+        <div class="container mx-auto max-w-2xl">
+            <p class="text-center">
+                <span class="me-2">HireAI</span>
+                <span>AI-Powered Job Application Assistant</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- HTMX config -->
+    <script>
+        // Always send CSRF token with HTMX requests
+        document.body.addEventListener('htmx:configRequest', function(event) {
+            var csrftoken = document.querySelector('[name=csrfmiddlewaretoken]');
+            if (csrftoken) {
+                event.detail.headers['X-CSRFToken'] = csrftoken.value;
+            }
+        });
+
+        // Progress polling interval - minimum 2s per spec
+        window.POLL_INTERVAL = 2000;
+    </script>
+</body>
+</html>

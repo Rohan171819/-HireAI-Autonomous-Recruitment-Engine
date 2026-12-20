@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}HireAI - Land Your Next Job{% endblock %}
+
+{% block content %}
+<main class="min-h-screen flex items-center justify-center bg-gradient-br [var(--bg)] p-6 md:p-12">
+
+    <div class="max-w-3xl w-full space-y8 text-center">
+        <!-- Brain icon -->
+        <div class="mx-auto mb-8">
+            <i class="fa-solid fa-brain text-6xl text-primary/60"></i>
+        </div>
+
+        <!-- Hero headline -->
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight [var(--text)] mb-4">
+            Land Your Next Job with AI
+        </h1>
+
+        <!-- Subhead -->
+        <p class="text-lg md:text-xl text-[var(--muted)] max-w-2xl mx-auto mb-8">
+            HireAI analyzes job descriptions and matches them with your skills, generating tailored cover letters, resumes, and interview prep in under 60 seconds.
+        </p>
+
+        <!-- CTA Button -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="{% url 'accounts:signup' %}" class="btn-primary px-8 py-3 rounded-lg font-medium text-lg hover:scale-105 transition-transform">
+                Get Started Free
+            </a>
+            <a href="{% url 'core_about' %}" class="px-8 py-3 rounded-lg border-2 border-border text-sm hover:scale-105 transition-transform">
+                Learn More
+            </a>
+        </div>
+
+        <!-- How it Works section -->
+        <div class="mt-12 pt-8 border-t border-border/20">
+            <h2 class="text-xl font-medium [var(--text)] mb-4">How It Works</h2>
+            <div class="grid grid-cols-2 gap-4 md:grid-cols-3">
+                <div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-file-text fa-sm text-primary"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium [var(--text)]">Paste Job Description</p>
+                            <p class="text-[var(--muted)] text-sm">URL, PDF, or copy/paste</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-user fa-sm text-primary"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium [var(--text)]">Add Your Profile</p>
+                            <p class="text-[var(--muted)] text-sm">Resume or skills list</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-lightbulb fa-sm text-primary"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium [var(--text)]"]">Get Results</p>
+                            <p class="text-[var(--muted)] text-sm">ATS score + docs in minutes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
